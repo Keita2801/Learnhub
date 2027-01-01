@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub — Student Learning Portal</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #e2e8f0;
+      --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.9rem 1rem; max-width: 1000px; margin: 0 auto;
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+    .btn {
+      background: var(--primary); color: #fff; border: none;
+      padding: 0.55rem 1rem; border-radius: 8px; font-weight: 600;
+      cursor: pointer; font-size: 0.9rem;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 2rem 1rem 1.25rem; }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Level Tabs */
+    .tabs {
+      display: flex; gap: 0.5rem; justify-content: center;
+      flex-wrap: wrap; margin: 1.25rem 0;
+    }
+    .tab {
+      padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Ad Banner */
+    .ad-banner {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid #bfdbfe; border-radius: 12px;
+      padding: 1rem 1.25rem; margin: 1.25rem 0;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      background: var(--accent); color: #fff; padding: 0.15rem 0.45rem;
+      border-radius: 4px; margin-bottom: 0.3rem;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem; margin: 1rem 0 2rem;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border-radius: 14px; width: 100%;
+      max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 1.4rem;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem;
+    }
+    .close-btn {
+      background: none; border: none; font-size: 1.5rem;
+      cursor: pointer; color: var(--muted);
+    }
+    .field { margin-bottom: 0.85rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem;
+    }
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .checkbox-group label {
+      font-weight: 500; display: flex; align-items: center; gap: 0.3rem;
+      background: var(--bg); padding: 0.35rem 0.65rem; border-radius: 6px;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .price-box {
+      background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 1rem 0; font-weight: 700;
+    }
+    .note { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo">LearnHub</div>
+      <button class="btn" onclick="openModal()">Advertise With Us</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Free Notes & Past Questions</h1>
+      <p>Choose your school level below to start studying. Built for students in Primary, JHS, SHS, and University.</p>
+    </section>
+
+    <div class="tabs" id="levelTabs">
+      <button class="tab active" data-level="SHS">SHS</button>
+      <button class="tab" data-level="JHS">JHS</button>
+      <button class="tab" data-level="Primary">Primary</button>
+      <button class="tab" data-level="University">University</button>
+    </div>
+
+    <!-- Sponsored Brand Slot -->
+    <div class="ad-banner">
+      <div>
+        <span class="badge">Sponsored Brand</span>
+        <h3 id="bannerTitle">Put your brand in front of SHS students</h3>
+        <p style="font-size:0.9rem; color:#334155;">Book weekly or monthly banner spots targeted by school level.</p>
+      </div>
+      <button class="btn" onclick="openModal()">Book This Spot</button>
+    </div>
+
+    <!-- Study Resources Grid -->
+    <h2 style="font-size:1.15rem; margin-top:1rem;" id="sectionTitle">SHS Study Resources</h2>
+    <div class="grid" id="resourcesGrid"></div>
+
+    <!-- Featured Book Slot -->
+    <div class="card" style="border-left: 4px solid var(--accent);">
+      <span class="badge">Featured Book</span>
+      <h3>Showcase Your Textbook or Past Questions</h3>
+      <p>Authors and bookshops can advertise directly to students studying related subjects.</p>
+      <button class="btn btn-outline" style="margin-top:0.75rem;" onclick="openModal()">Advertise a Book</button>
+    </div>
+  </main>
+
+  <!-- Advertise With Us Modal -->
+  <div class="modal-backdrop" id="adModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Advertise on LearnHub</h2>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <form id="adForm">
+        <div class="field">
+          <label for="businessName">Your Name / Brand / Bookshop</label>
+          <input type="text" id="businessName" required placeholder="e.g., Bright Books Ghana" />
+        </div>
+
+        <div class="field">
+          <label for="contact">Phone / WhatsApp Number</label>
+          <input type="tel" id="contact" required placeholder="e.g., 024 000 0000" />
+        </div>
+
+        <div class="field">
+          <label for="adType">What do you want to advertise?</label>
+          <select id="adType" onchange="updatePrice()">
+            <option value="book" data-week="50" data-month="160">Featured Book / Past Questions</option>
+            <option value="brand" data-week="80" data-month="250">Brand Banner</option>
+            <option value="sponsor" data-week="100" data-month="320">Subject / Quiz Sponsor</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Target School Level(s)</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="levels" value="Primary" /> Primary</label>
+            <label><input type="checkbox" name="levels" value="JHS" /> JHS</label>
+            <label><input type="checkbox" name="levels" value="SHS" checked /> SHS</label>
+            <label><input type="checkbox" name="levels" value="University" /> University</label>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:0.75rem;">
+          <div class="field" style="flex:1;">
+            <label for="durationUnit">Billing Unit</label>
+            <select id="durationUnit" onchange="updatePrice()">
+              <option value="week">Week(s)</option>
+              <option value="month">Month(s)</option>
+            </select>
+          </div>
+          <div class="field" style="flex:1;">
+            <label for="durationQty">How many?</label>
+            <input type="number" id="durationQty" min="1" max="12" value="1" oninput="updatePrice()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="details">Ad Details / Link / Description</label>
+          <textarea id="details" rows="3" required placeholder="Tell us about your book or brand, and paste any website/WhatsApp link..."></textarea>
+        </div>
+
+        <div class="price-box">
+          <span>Estimated Total:</span>
+          <span id="totalPrice">GHS 50</span>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%;">Send Request to Gmail</button>
+        <p class="note">Clicking send opens your email app with all details pre-filled for approval and payment instructions.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Owner Gmail address for ad requests
+    const OWNER_GMAIL = "appiahbeatrice1963@gmail.com";
+
+    // Sample study content per school level
+    const RESOURCES = {
+      Primary: [
+        { title: "Basic Mathematics", desc: "Fractions, decimals, and word problem practice." },
+        { title: "English Grammar", desc: "Parts of speech, comprehension, and spelling." },
+        { title: "Integrated Science", desc: "Living things, matter, and simple energy notes." }
+      ],
+      JHS: [
+        { title: "JHS Mathematics", desc: "BECE past questions, algebra, and geometry." },
+        { title: "Integrated Science", desc: "Quick revision notes and practical diagrams." },
+        { title: "Social Studies", desc: "Governance, environment, and essay guides." }
+      ],
+      SHS: [
+        { title: "Physics", desc: "Mechanics, optics, electricity, and worked examples." },
+        { title: "Core & Elective Maths", desc: "Step-by-step WASSCE solutions and formulas." },
+        { title: "Chemistry & Literature", desc: "Reaction notes, mole concept, and set book guides." }
+      ],
+      University: [
+        { title: "General Study Guides", desc: "Research methods, referencing, and exam prep." },
+        { title: "Intro to Programming", desc: "HTML, CSS, JavaScript, and Python basics." },
+        { title: "Economics & Business", desc: "Micro/macro notes and quantitative practice." }
+      ]
+    };
+
+    function renderLevel(level) {
+      document.getElementById("sectionTitle").textContent = `${level} Study Resources`;
+      document.getElementById("bannerTitle").textContent = `Put your brand in front of ${level} students`;
+      const grid = document.getElementById("resourcesGrid");
+      grid.innerHTML = RESOURCES[level]
+        .map(r => `<div class="card"><h3>${r.title}</h3><p>${r.desc}</p></div>`)
+        .join("");
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderLevel(tab.dataset.level);
+      });
+    });
+
+    function openModal() { document.getElementById("adModal").classList.add("open"); updatePrice(); }
+    function closeModal() { document.getElementById("adModal").classList.remove("open"); }
+
+    function updatePrice() {
+      const adSelect = document.getElementById("adType");
+      const selected = adSelect.options[adSelect.selectedIndex];
+      const unit = document.getElementById("durationUnit").value;
+      const qty = Math.max(1, parseInt(document.getElementById("durationQty").value || "1", 10));
+      const rate = Number(unit === "week" ? selected.dataset.week : selected.dataset.month);
+      document.getElementById("totalPrice").textContent = `GHS ${rate * qty}`;
+    }
+
+    document.getElementById("adForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const business = document.getElementById("businessName").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const adSelect = document.getElementById("adType");
+      const adLabel = adSelect.options[adSelect.selectedIndex].text;
+      const unit = document.getElementById("durationUnit").value;
+      const qty = document.getElementById("durationQty").value;
+      const details = document.getElementById("details").value.trim();
+      const total = document.getElementById("totalPrice").textContent;
+      const levels = Array.from(document.querySelectorAll('input[name="levels"]:checked'))
+        .map(el => el.value).join(", ") || "All Levels";
+
+      const subject = encodeURIComponent(`New Ad Request: ${business} (${adLabel})`);
+      const body = encodeURIComponent(
+        `Brand / Bookshop: ${business}\n` +
+        `Phone / WhatsApp: ${contact}\n` +
+        `Ad Type: ${adLabel}\n` +
+        `Target Levels: ${levels}\n` +
+        `Duration: ${qty} ${unit}(s)\n` +
+        `Estimated Total: ${total}\n\n` +
+        `Ad Details / Link:\n${details}`
+      );
+
+      window.location.href = `mailto:${OWNER_GMAIL}?subject=${subject}&body=${body}`;
+      closeModal();
+    });
+
+    // Initial load
+    renderLevel("SHS");
+  </script>
+</body>
+</html>
